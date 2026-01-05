@@ -1,0 +1,1427 @@
+{
+ "Resources": {
+  "s3urluploaderServiceRoleBB065595": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/s3urluploader/ServiceRole/Resource"
+   }
+  },
+  "s3urluploaderServiceRoleDefaultPolicyDA994789": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging",
+        "s3:Abort*"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::ImportValue": "testingbucket:ExportsOutputFnGetAttphase1testing2991C5F8ArnBA73BCF2"
+          },
+          "/*"
+         ]
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "s3urluploaderServiceRoleDefaultPolicyDA994789",
+    "Roles": [
+     {
+      "Ref": "s3urluploaderServiceRoleBB065595"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/s3urluploader/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "s3urluploader3A8469E8": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "72fe674993cbe0905b3521561bd2af978e30f9348b8a0e1f21f0b09f5f7d7a87.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "BUCKET_NAME": {
+       "Fn::ImportValue": "testingbucket:ExportsOutputRefphase1testing2991C5F83E0AC099"
+      }
+     }
+    },
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "s3urluploaderServiceRoleBB065595",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "s3urluploaderServiceRoleDefaultPolicyDA994789",
+    "s3urluploaderServiceRoleBB065595"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/s3urluploader/Resource",
+    "aws:asset:path": "asset.72fe674993cbe0905b3521561bd2af978e30f9348b8a0e1f21f0b09f5f7d7a87",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "dbuploaderServiceRole38B86267": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/dbuploader/ServiceRole/Resource"
+   }
+  },
+  "dbuploaderServiceRoleDefaultPolicy0C425F76": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "dynamodb:*",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "testingdynamodbstack:ExportsOutputFnGetAttdynamodbtableCF45FD86Arn85A50DB7"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "dbuploaderServiceRoleDefaultPolicy0C425F76",
+    "Roles": [
+     {
+      "Ref": "dbuploaderServiceRole38B86267"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/dbuploader/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "dbuploader4FD2243B": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "2659e984ae3e6e5b5fbf5b770a56c558238045429986d23f5fcf54210fb3779f.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "TABLE_NAME": {
+       "Fn::ImportValue": "testingdynamodbstack:ExportsOutputRefdynamodbtableCF45FD86D760B55A"
+      }
+     }
+    },
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "dbuploaderServiceRole38B86267",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "dbuploaderServiceRoleDefaultPolicy0C425F76",
+    "dbuploaderServiceRole38B86267"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/dbuploader/Resource",
+    "aws:asset:path": "asset.2659e984ae3e6e5b5fbf5b770a56c558238045429986d23f5fcf54210fb3779f",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "getuploaderServiceRoleBD7936A0": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/getuploader/ServiceRole/Resource"
+   }
+  },
+  "getuploaderServiceRoleDefaultPolicyD9E3D101": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "dynamodb:*",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::ImportValue": "testingdynamodbstack:ExportsOutputFnGetAttdynamodbtableCF45FD86Arn85A50DB7"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "getuploaderServiceRoleDefaultPolicyD9E3D101",
+    "Roles": [
+     {
+      "Ref": "getuploaderServiceRoleBD7936A0"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/getuploader/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "getuploader8D84D577": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "f88b3d6672ec18db9bd1cc6baf68f0425d64fc29389f0d45c6c4257cb5f3a202.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "TABLE_NAME": {
+       "Fn::ImportValue": "testingdynamodbstack:ExportsOutputRefdynamodbtableCF45FD86D760B55A"
+      }
+     }
+    },
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "getuploaderServiceRoleBD7936A0",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x"
+   },
+   "DependsOn": [
+    "getuploaderServiceRoleDefaultPolicyD9E3D101",
+    "getuploaderServiceRoleBD7936A0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/getuploader/Resource",
+    "aws:asset:path": "asset.f88b3d6672ec18db9bd1cc6baf68f0425d64fc29389f0d45c6c4257cb5f3a202",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "phase1gateway352C5FFC": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Name": "uploadergateway"
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Resource"
+   }
+  },
+  "phase1gatewayCloudWatchRoleC6F1D321": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "apigateway.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs"
+       ]
+      ]
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/CloudWatchRole/Resource"
+   }
+  },
+  "phase1gatewayAccount05755FC4": {
+   "Type": "AWS::ApiGateway::Account",
+   "Properties": {
+    "CloudWatchRoleArn": {
+     "Fn::GetAtt": [
+      "phase1gatewayCloudWatchRoleC6F1D321",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "phase1gateway352C5FFC"
+   ],
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Account"
+   }
+  },
+  "phase1gatewayDeploymentAF4F0B9757f85edbacf31bc74720e055f4262f8c": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "Automatically created by the RestApi construct",
+    "RestApiId": {
+     "Ref": "phase1gateway352C5FFC"
+    }
+   },
+   "DependsOn": [
+    "phase1gatewaygetdataOPTIONS4FC6F9FE",
+    "phase1gatewaygetdataPOST04E3BEBE",
+    "phase1gatewaygetdata1B4E3CA3",
+    "phase1gatewayOPTIONS9B041CE4",
+    "phase1gatewayxdbuploaderOPTIONS03447373",
+    "phase1gatewayxdbuploaderPOST5B6704D7",
+    "phase1gatewayxdbuploader75DD8C0D",
+    "phase1gatewayxuploadurlOPTIONS0EE1AE2C",
+    "phase1gatewayxuploadurlPOSTF665E8CC",
+    "phase1gatewayxuploadurlABB34452"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Deployment/Resource",
+    "aws:cdk:do-not-refactor": true
+   }
+  },
+  "phase1gatewayDeploymentStageprod2D2C7CA8": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "phase1gatewayDeploymentAF4F0B9757f85edbacf31bc74720e055f4262f8c"
+    },
+    "RestApiId": {
+     "Ref": "phase1gateway352C5FFC"
+    },
+    "StageName": "prod"
+   },
+   "DependsOn": [
+    "phase1gatewayAccount05755FC4"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/DeploymentStage.prod/Resource"
+   }
+  },
+  "phase1gatewayOPTIONS9B041CE4": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Authorization,Content-Type,*'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "phase1gateway352C5FFC",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "phase1gateway352C5FFC"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/OPTIONS/Resource"
+   }
+  },
+  "phase1gatewayxuploadurlABB34452": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "phase1gateway352C5FFC",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "xuploadurl",
+    "RestApiId": {
+     "Ref": "phase1gateway352C5FFC"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/xuploadurl/Resource"
+   }
+  },
+  "phase1gatewayxuploadurlOPTIONS0EE1AE2C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Authorization,Content-Type,*'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "phase1gatewayxuploadurlABB34452"
+    },
+    "RestApiId": {
+     "Ref": "phase1gateway352C5FFC"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/xuploadurl/OPTIONS/Resource"
+   }
+  },
+  "phase1gatewayxuploadurlPOSTApiPermissiontestingapilambdaphase1gateway678144CFPOSTxuploadurl1A255E22": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "s3urluploader3A8469E8",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:",
+       {
+        "Ref": "AWS::Region"
+       },
+       ":",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":",
+       {
+        "Ref": "phase1gateway352C5FFC"
+       },
+       "/",
+       {
+        "Ref": "phase1gatewayDeploymentStageprod2D2C7CA8"
+       },
+       "/POST/xuploadurl"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/xuploadurl/POST/ApiPermission.testingapilambdaphase1gateway678144CF.POST..xuploadurl"
+   }
+  },
+  "phase1gatewayxuploadurlPOSTApiPermissionTesttestingapilambdaphase1gateway678144CFPOSTxuploadurl6B295AB3": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "s3urluploader3A8469E8",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:",
+       {
+        "Ref": "AWS::Region"
+       },
+       ":",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":",
+       {
+        "Ref": "phase1gateway352C5FFC"
+       },
+       "/test-invoke-stage/POST/xuploadurl"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/xuploadurl/POST/ApiPermission.Test.testingapilambdaphase1gateway678144CF.POST..xuploadurl"
+   }
+  },
+  "phase1gatewayxuploadurlPOSTF665E8CC": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:",
+        {
+         "Ref": "AWS::Region"
+        },
+        ":lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "s3urluploader3A8469E8",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "phase1gatewayxuploadurlABB34452"
+    },
+    "RestApiId": {
+     "Ref": "phase1gateway352C5FFC"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/xuploadurl/POST/Resource"
+   }
+  },
+  "phase1gatewayxdbuploader75DD8C0D": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "phase1gateway352C5FFC",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "xdbuploader",
+    "RestApiId": {
+     "Ref": "phase1gateway352C5FFC"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/xdbuploader/Resource"
+   }
+  },
+  "phase1gatewayxdbuploaderOPTIONS03447373": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Authorization,Content-Type,*'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "phase1gatewayxdbuploader75DD8C0D"
+    },
+    "RestApiId": {
+     "Ref": "phase1gateway352C5FFC"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/xdbuploader/OPTIONS/Resource"
+   }
+  },
+  "phase1gatewayxdbuploaderPOSTApiPermissiontestingapilambdaphase1gateway678144CFPOSTxdbuploader15252B43": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "dbuploader4FD2243B",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:",
+       {
+        "Ref": "AWS::Region"
+       },
+       ":",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":",
+       {
+        "Ref": "phase1gateway352C5FFC"
+       },
+       "/",
+       {
+        "Ref": "phase1gatewayDeploymentStageprod2D2C7CA8"
+       },
+       "/POST/xdbuploader"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/xdbuploader/POST/ApiPermission.testingapilambdaphase1gateway678144CF.POST..xdbuploader"
+   }
+  },
+  "phase1gatewayxdbuploaderPOSTApiPermissionTesttestingapilambdaphase1gateway678144CFPOSTxdbuploaderFE1DA7DF": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "dbuploader4FD2243B",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:",
+       {
+        "Ref": "AWS::Region"
+       },
+       ":",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":",
+       {
+        "Ref": "phase1gateway352C5FFC"
+       },
+       "/test-invoke-stage/POST/xdbuploader"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/xdbuploader/POST/ApiPermission.Test.testingapilambdaphase1gateway678144CF.POST..xdbuploader"
+   }
+  },
+  "phase1gatewayxdbuploaderPOST5B6704D7": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:",
+        {
+         "Ref": "AWS::Region"
+        },
+        ":lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "dbuploader4FD2243B",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "phase1gatewayxdbuploader75DD8C0D"
+    },
+    "RestApiId": {
+     "Ref": "phase1gateway352C5FFC"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/xdbuploader/POST/Resource"
+   }
+  },
+  "phase1gatewaygetdata1B4E3CA3": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "phase1gateway352C5FFC",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "getdata",
+    "RestApiId": {
+     "Ref": "phase1gateway352C5FFC"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/getdata/Resource"
+   }
+  },
+  "phase1gatewaygetdataOPTIONS4FC6F9FE": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Authorization,Content-Type,*'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "phase1gatewaygetdata1B4E3CA3"
+    },
+    "RestApiId": {
+     "Ref": "phase1gateway352C5FFC"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/getdata/OPTIONS/Resource"
+   }
+  },
+  "phase1gatewaygetdataPOSTApiPermissiontestingapilambdaphase1gateway678144CFPOSTgetdata3BE57606": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "getuploader8D84D577",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:",
+       {
+        "Ref": "AWS::Region"
+       },
+       ":",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":",
+       {
+        "Ref": "phase1gateway352C5FFC"
+       },
+       "/",
+       {
+        "Ref": "phase1gatewayDeploymentStageprod2D2C7CA8"
+       },
+       "/POST/getdata"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/getdata/POST/ApiPermission.testingapilambdaphase1gateway678144CF.POST..getdata"
+   }
+  },
+  "phase1gatewaygetdataPOSTApiPermissionTesttestingapilambdaphase1gateway678144CFPOSTgetdata0351DE9F": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "getuploader8D84D577",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:",
+       {
+        "Ref": "AWS::Region"
+       },
+       ":",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":",
+       {
+        "Ref": "phase1gateway352C5FFC"
+       },
+       "/test-invoke-stage/POST/getdata"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/getdata/POST/ApiPermission.Test.testingapilambdaphase1gateway678144CF.POST..getdata"
+   }
+  },
+  "phase1gatewaygetdataPOST04E3BEBE": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "COGNITO_USER_POOLS",
+    "AuthorizerId": {
+     "Ref": "cognitoauth76A60FD3"
+    },
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:",
+        {
+         "Ref": "AWS::Region"
+        },
+        ":lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "getuploader8D84D577",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "phase1gatewaygetdata1B4E3CA3"
+    },
+    "RestApiId": {
+     "Ref": "phase1gateway352C5FFC"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/phase1gateway/Default/getdata/POST/Resource"
+   }
+  },
+  "cognitoauth76A60FD3": {
+   "Type": "AWS::ApiGateway::Authorizer",
+   "Properties": {
+    "IdentitySource": "method.request.header.Authorization",
+    "Name": "testingapilambdacognitoauth2E212856",
+    "ProviderARNs": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":cognito-idp:",
+        {
+         "Ref": "AWS::Region"
+        },
+        ":",
+        {
+         "Ref": "AWS::AccountId"
+        },
+        ":userpool/us-east-1_uZcHa2nat"
+       ]
+      ]
+     }
+    ],
+    "RestApiId": {
+     "Ref": "phase1gateway352C5FFC"
+    },
+    "Type": "COGNITO_USER_POOLS"
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/cognitoauth/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/01Qy27CMBD8Fu5mW8Kh50DVW1sU1DMyzhIWEm+UXTeiUf69spNCTzPjfcx4M8iyF3he2F6WrrwuazrCsFfrrsb2chhq2xxLe/Bc4kXgI8Fb8E6JvSHbwFBwjWZ78gl3XJO7RTmx0cj6YEVQBfIIRtawCe6KurGCZloPw/bk71vjMHYNiRD70diWKqvY2xsMBYrmLSW7B82d4+DVvGJb861Br/H1n9qrrVLGiRQoHDqHKcE76pnLWJzZX3U2mTlXnpS/BLsdcy150DN39INdCnBX4/iYT/+NjuSr2PUZtA06mnhLuMjTd5ZBtoLV4iJEyy54pQahmPAXiGo99pgBAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "testingapilambda/CDKMetadata/Default"
+   },
+   "Condition": "CDKMetadataAvailable"
+  }
+ },
+ "Outputs": {
+  "phase1gatewayEndpoint6BF6A33A": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "phase1gateway352C5FFC"
+      },
+      ".execute-api.",
+      {
+       "Ref": "AWS::Region"
+      },
+      ".",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "phase1gatewayDeploymentStageprod2D2C7CA8"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "apigateway": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "phase1gateway352C5FFC"
+      },
+      ".execute-api.",
+      {
+       "Ref": "AWS::Region"
+      },
+      ".",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "phase1gatewayDeploymentStageprod2D2C7CA8"
+      },
+      "/"
+     ]
+    ]
+   }
+  }
+ },
+ "Conditions": {
+  "CDKMetadataAvailable": {
+   "Fn::Or": [
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "af-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-3"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-4"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-northwest-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-2"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "il-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "sa-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-west-1"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Equals": [
+      {
+       "Ref": "AWS::Region"
+      },
+      "us-west-2"
+     ]
+    }
+   ]
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

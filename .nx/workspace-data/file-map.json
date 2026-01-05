@@ -1,0 +1,509 @@
+{
+  "version": "6.0",
+  "nxVersion": "22.1.1",
+  "pathMappings": {},
+  "nxJsonPlugins": [],
+  "fileMap": {
+    "nonProjectFiles": [
+      {
+        "file": ".DS_Store",
+        "hash": "7607162910142325252"
+      },
+      {
+        "file": ".gitignore",
+        "hash": "7663861978715868291"
+      },
+      {
+        "file": "nx.json",
+        "hash": "608101634155842457"
+      },
+      {
+        "file": "package.json",
+        "hash": "13958085440133137904"
+      },
+      {
+        "file": "pnpm-lock.yaml",
+        "hash": "6220170906125029920"
+      },
+      {
+        "file": "pnpm-workspace.yaml",
+        "hash": "1107270966449887559"
+      },
+      {
+        "file": "tsconfig.base.json",
+        "hash": "8423476698088049223"
+      },
+      {
+        "file": "tsconfig.json",
+        "hash": "3276631262956266318"
+      }
+    ],
+    "projectFileMap": {
+      "frontend": [
+        {
+          "file": "app/Frontend/.gitignore",
+          "hash": "1143303323780566658"
+        },
+        {
+          "file": "app/Frontend/README.md",
+          "hash": "6529887400882112953"
+        },
+        {
+          "file": "app/Frontend/eslint.config.js",
+          "hash": "16942999842498204"
+        },
+        {
+          "file": "app/Frontend/index.html",
+          "hash": "12846648404026521447"
+        },
+        {
+          "file": "app/Frontend/package.json",
+          "hash": "5625942256688108762",
+          "deps": [
+            "npm:@eslint/js",
+            "npm:@types/node",
+            "npm:@types/react",
+            "npm:@types/react-dom",
+            "npm:@vitejs/plugin-react",
+            "npm:eslint",
+            "npm:eslint-plugin-react-hooks",
+            "npm:eslint-plugin-react-refresh",
+            "npm:globals@16.5.0",
+            "npm:typescript",
+            "npm:typescript-eslint",
+            "npm:vite",
+            "npm:@tailwindcss/vite",
+            "npm:aws-amplify",
+            "npm:framer-motion",
+            "npm:react",
+            "npm:react-dom",
+            "npm:react-router-dom",
+            "npm:tailwindcss"
+          ]
+        },
+        {
+          "file": "app/Frontend/src/App.css",
+          "hash": "5644881507391387562"
+        },
+        {
+          "file": "app/Frontend/src/App.tsx",
+          "hash": "4648080148025217366"
+        },
+        {
+          "file": "app/Frontend/src/Components/Dashboard.tsx",
+          "hash": "8973552401866041192"
+        },
+        {
+          "file": "app/Frontend/src/Components/Layout.tsx",
+          "hash": "1416791529891787415"
+        },
+        {
+          "file": "app/Frontend/src/Components/Login.tsx",
+          "hash": "11215409244414528633"
+        },
+        {
+          "file": "app/Frontend/src/Components/Logout.tsx",
+          "hash": "14053491615117253162"
+        },
+        {
+          "file": "app/Frontend/src/Components/Navbar.tsx",
+          "hash": "5507623059157466322"
+        },
+        {
+          "file": "app/Frontend/src/Components/Protected.tsx",
+          "hash": "1841473636394740003"
+        },
+        {
+          "file": "app/Frontend/src/Components/Signup.tsx",
+          "hash": "11605304793722598688"
+        },
+        {
+          "file": "app/Frontend/src/Components/Uploader.tsx",
+          "hash": "11268599746125768135"
+        },
+        {
+          "file": "app/Frontend/src/amplify-config.ts",
+          "hash": "7699254615676765190"
+        },
+        {
+          "file": "app/Frontend/src/index.css",
+          "hash": "5644881507391387562"
+        },
+        {
+          "file": "app/Frontend/src/main.tsx",
+          "hash": "8392888452680759911"
+        },
+        {
+          "file": "app/Frontend/tsconfig.app.json",
+          "hash": "5465718486149434459"
+        },
+        {
+          "file": "app/Frontend/tsconfig.json",
+          "hash": "2365188958523842680"
+        },
+        {
+          "file": "app/Frontend/tsconfig.node.json",
+          "hash": "11862655124761714159"
+        },
+        {
+          "file": "app/Frontend/vite.config.ts",
+          "hash": "12828289062872840407"
+        }
+      ],
+      "infra": [
+        {
+          "file": "packages/infra/bin/mainstack.ts",
+          "hash": "17703874743094354299"
+        },
+        {
+          "file": "packages/infra/cdk.json",
+          "hash": "13105462581870646923"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/02fb9d98bf2eb0aa51d4db2e3fe8df36d853a0f4970172fbc17bffb1cb0104b3.zip",
+          "hash": "3578745800326100248"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/05fa604aeeeea9fd858a0820bb2a8798125367e16141419b420af88e4c67417c.zip",
+          "hash": "8998778588293193345"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/07effca1eb001e1ba01891ee37bccca2629c1d858d5155682d9465df2b67c64b.zip",
+          "hash": "1718634832247875213"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/0a0cf6f72345ef2a99f91bf434f379569f824ea762e792ee7aacc82d1d6cf8fa.zip",
+          "hash": "12320951143992158315"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/131ddbb1b0d1494f21998d1371261e78ab377ddc98b27aec632855e822c436f6.zip",
+          "hash": "6328934930039465365"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/13e05017717db6ca70c1e86a1a6f014f622f8a98db036c88b2c469d3a2ca1527.zip",
+          "hash": "5631473918725824234"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/2172245704cdbb6da8183acce3b619fa3d9afad724ec87235c1af5023cc4e6cb.zip",
+          "hash": "12985379408126579363"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/2516050f73c1224262ca663282206966d348027cde5172099a6d3514d757b93f.zip",
+          "hash": "17072654044107108279"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/2659e984ae3e6e5b5fbf5b770a56c558238045429986d23f5fcf54210fb3779f.zip",
+          "hash": "3979266582515567627"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/4d6373defbb163988a22a46e7640ac28da7642624af64a42077f184c82ee5959.zip",
+          "hash": "11126859207036357100"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/53ce2e15f1e3702a0a7d47c1f3f16a82eb147d41c5bd13bcd50ce46f806c78c7.zip",
+          "hash": "873850598849958579"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/55485f65516e49747b462be987bee873a1398fc1d94227f78e730599331faf82.zip",
+          "hash": "5017782532461335885"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/5ce7c8aac2ade6e58d92786b9a65be38d7c09f9f4ed0ac9d6647be0569f8b45d.zip",
+          "hash": "13148696914987736980"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/7201386f7151476e6a581d4324c91b6188945afaaaa9d21473478c4198df3915.zip",
+          "hash": "7936754267638482760"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/72fe674993cbe0905b3521561bd2af978e30f9348b8a0e1f21f0b09f5f7d7a87.zip",
+          "hash": "4791515474713228074"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/769934571ba79e6844b226dc44c81ebb79ea337fe6640af55f911cc4c7bb4d3c.zip",
+          "hash": "5196057721651735150"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/896c4b176543d15cbd27ea0dec7e84782648fbdc9bb4c730087aeb4e7a95cc18.zip",
+          "hash": "1743995050362862030"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/90374a43a02f6fb00d59a6551329fc7a8e7bca7c20234a175400fa8f8be88f52.zip",
+          "hash": "12292155351211886439"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/9bc4db130da35ae4aba910809eab129209ce08c51f5a8407346413a2f865d308.zip",
+          "hash": "15841365992118862946"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/9fa0491f5acd19c19c3069358b5e66d41dc3e62390a1d889dca53f618691aa3f.zip",
+          "hash": "3145259767948842170"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/acbf581cae633dea24c78acb14c7cde16fad556e7948fbb0675d0381611c2dcf.zip",
+          "hash": "6342563155583842166"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/b23f449aabf8870bbe03cabaf1e697dbb0b9d605ebc62efe1ff6afe3b31836dc.zip",
+          "hash": "17138505638481119960"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/c59c6f5aef1add4c7cf48d2a94b9fadcddbd6a1a995a04677dd1aae9134a952f.zip",
+          "hash": "8420440658593063544"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/c76d12cb629458fe163dba5847948730833c72a3b959cf8403faaacadf8c38b6.zip",
+          "hash": "4838297890770117608"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/c981b44a1fa86b86b8960da4de80ac70c524df54b939f54970aedf98ed89dace.zip",
+          "hash": "4048299789790394125"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/d6f48db887b2a888e45618789c804bd6d7365a9304bdbd4e72a2f2e01a2fb654.zip",
+          "hash": "16680088407829514634"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/e2fdb6558d5f02edf826394c120cf91cc2a45455ff1223bd2ddb3b031bdf0a40.zip",
+          "hash": "17829617359136047201"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/e3c0d636dacf9fed8d57cba4ba37b041beeb7475817923bfa918326707092695.zip",
+          "hash": "16475415462548279265"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/f88b3d6672ec18db9bd1cc6baf68f0425d64fc29389f0d45c6c4257cb5f3a202.zip",
+          "hash": "10255339192509149412"
+        },
+        {
+          "file": "packages/infra/cdk.out/.cache/fe6739d4b535a719c479c87b5c7d24f1c5924db4154b6f103af0ce4892657859.zip",
+          "hash": "11095449832039700149"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.02fb9d98bf2eb0aa51d4db2e3fe8df36d853a0f4970172fbc17bffb1cb0104b3/index.js",
+          "hash": "4809087338483265295"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.05fa604aeeeea9fd858a0820bb2a8798125367e16141419b420af88e4c67417c/index.js",
+          "hash": "556544769052376583"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.07effca1eb001e1ba01891ee37bccca2629c1d858d5155682d9465df2b67c64b/index.js",
+          "hash": "7188220960449853128"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.0a0cf6f72345ef2a99f91bf434f379569f824ea762e792ee7aacc82d1d6cf8fa/index.js",
+          "hash": "10799138888662199692"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.131ddbb1b0d1494f21998d1371261e78ab377ddc98b27aec632855e822c436f6/index.js",
+          "hash": "15888872597373827438"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.13e05017717db6ca70c1e86a1a6f014f622f8a98db036c88b2c469d3a2ca1527/index.js",
+          "hash": "17028614359549837836"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.2172245704cdbb6da8183acce3b619fa3d9afad724ec87235c1af5023cc4e6cb/index.js",
+          "hash": "217830937789607285"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.2516050f73c1224262ca663282206966d348027cde5172099a6d3514d757b93f/index.js",
+          "hash": "10472237535199828823"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.2659e984ae3e6e5b5fbf5b770a56c558238045429986d23f5fcf54210fb3779f/index.js",
+          "hash": "2635122042806259909"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.4d6373defbb163988a22a46e7640ac28da7642624af64a42077f184c82ee5959/index.js",
+          "hash": "10096507923468694631"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.53ce2e15f1e3702a0a7d47c1f3f16a82eb147d41c5bd13bcd50ce46f806c78c7/index.js",
+          "hash": "6521011032480105217"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.55485f65516e49747b462be987bee873a1398fc1d94227f78e730599331faf82/index.js",
+          "hash": "17592677083323074369"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.5ce7c8aac2ade6e58d92786b9a65be38d7c09f9f4ed0ac9d6647be0569f8b45d/index.js",
+          "hash": "4360876347500107268"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.7201386f7151476e6a581d4324c91b6188945afaaaa9d21473478c4198df3915/index.js",
+          "hash": "1615083343032504385"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.72fe674993cbe0905b3521561bd2af978e30f9348b8a0e1f21f0b09f5f7d7a87/index.js",
+          "hash": "7501396684584649663"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.769934571ba79e6844b226dc44c81ebb79ea337fe6640af55f911cc4c7bb4d3c/index.js",
+          "hash": "9904842987521139975"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.896c4b176543d15cbd27ea0dec7e84782648fbdc9bb4c730087aeb4e7a95cc18/index.js",
+          "hash": "2824654121941117428"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.90374a43a02f6fb00d59a6551329fc7a8e7bca7c20234a175400fa8f8be88f52/index.js",
+          "hash": "2449278442410275291"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.9bc4db130da35ae4aba910809eab129209ce08c51f5a8407346413a2f865d308/index.js",
+          "hash": "12117395457851099149"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.9fa0491f5acd19c19c3069358b5e66d41dc3e62390a1d889dca53f618691aa3f/index.js",
+          "hash": "15032714200591618915"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.acbf581cae633dea24c78acb14c7cde16fad556e7948fbb0675d0381611c2dcf/index.js",
+          "hash": "3149312990591242453"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.b23f449aabf8870bbe03cabaf1e697dbb0b9d605ebc62efe1ff6afe3b31836dc/index.js",
+          "hash": "2384453730108523906"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.c59c6f5aef1add4c7cf48d2a94b9fadcddbd6a1a995a04677dd1aae9134a952f/index.js",
+          "hash": "7047833841001318570"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.c76d12cb629458fe163dba5847948730833c72a3b959cf8403faaacadf8c38b6/index.js",
+          "hash": "1908803659170539628"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.c981b44a1fa86b86b8960da4de80ac70c524df54b939f54970aedf98ed89dace/index.js",
+          "hash": "9280315593155610195"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.d6f48db887b2a888e45618789c804bd6d7365a9304bdbd4e72a2f2e01a2fb654/index.js",
+          "hash": "15090688979748875028"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.e2fdb6558d5f02edf826394c120cf91cc2a45455ff1223bd2ddb3b031bdf0a40/index.js",
+          "hash": "10622860873789332546"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.e3c0d636dacf9fed8d57cba4ba37b041beeb7475817923bfa918326707092695/index.js",
+          "hash": "4991825880927421788"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.f88b3d6672ec18db9bd1cc6baf68f0425d64fc29389f0d45c6c4257cb5f3a202/index.js",
+          "hash": "13863488644202758107"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6/index.js",
+          "hash": "12960729357715722974"
+        },
+        {
+          "file": "packages/infra/cdk.out/asset.fe6739d4b535a719c479c87b5c7d24f1c5924db4154b6f103af0ce4892657859/index.js",
+          "hash": "2245133981423153412"
+        },
+        {
+          "file": "packages/infra/cdk.out/cdk.out",
+          "hash": "4722558292565926524"
+        },
+        {
+          "file": "packages/infra/cdk.out/manifest.json",
+          "hash": "10110275360243689267"
+        },
+        {
+          "file": "packages/infra/cdk.out/testingapilambda.assets.json",
+          "hash": "8378237894045450328"
+        },
+        {
+          "file": "packages/infra/cdk.out/testingapilambda.template.json",
+          "hash": "11990504727959570649"
+        },
+        {
+          "file": "packages/infra/cdk.out/testingbucket.assets.json",
+          "hash": "406601140106252416"
+        },
+        {
+          "file": "packages/infra/cdk.out/testingbucket.template.json",
+          "hash": "17269883064429585706"
+        },
+        {
+          "file": "packages/infra/cdk.out/testingcognitostacl.assets.json",
+          "hash": "13207427444925950152"
+        },
+        {
+          "file": "packages/infra/cdk.out/testingcognitostacl.template.json",
+          "hash": "10578051066299992259"
+        },
+        {
+          "file": "packages/infra/cdk.out/testingdynamodbstack.assets.json",
+          "hash": "1798214713743383234"
+        },
+        {
+          "file": "packages/infra/cdk.out/testingdynamodbstack.template.json",
+          "hash": "1912464366152037576"
+        },
+        {
+          "file": "packages/infra/cdk.out/tree.json",
+          "hash": "13508933387054035095"
+        },
+        {
+          "file": "packages/infra/lib/Bucket.ts",
+          "hash": "16215698854651356941"
+        },
+        {
+          "file": "packages/infra/lib/apilambda.ts",
+          "hash": "12721976014416403557"
+        },
+        {
+          "file": "packages/infra/lib/cognitostack.ts",
+          "hash": "14644171524707644749"
+        },
+        {
+          "file": "packages/infra/lib/dynamodb.ts",
+          "hash": "13582755963400894260"
+        },
+        {
+          "file": "packages/infra/lib/lambda/dbuploader.ts",
+          "hash": "17680998902116777134"
+        },
+        {
+          "file": "packages/infra/lib/lambda/getdbdata.ts",
+          "hash": "5504528806990008558"
+        },
+        {
+          "file": "packages/infra/lib/lambda/postbuckettriger.ts",
+          "hash": "353843945940466971"
+        },
+        {
+          "file": "packages/infra/lib/lambda/postsignup.ts",
+          "hash": "11550860976611771924"
+        },
+        {
+          "file": "packages/infra/lib/lambda/uploaderurl.ts",
+          "hash": "15854027587341420715"
+        },
+        {
+          "file": "packages/infra/package.json",
+          "hash": "12927137008636732106",
+          "deps": [
+            "npm:@aws-sdk/client-dynamodb",
+            "npm:@aws-sdk/client-s3",
+            "npm:@aws-sdk/s3-request-presigner",
+            "npm:@types/node",
+            "npm:aws-cdk",
+            "npm:aws-cdk-lib",
+            "npm:aws-sdk",
+            "npm:constructs",
+            "npm:esbuild@0.27.0"
+          ]
+        },
+        {
+          "file": "packages/infra/tsconfig.json",
+          "hash": "9294837296076534040"
+        }
+      ]
+    }
+  },
+  "externalNodesHash": "14945571739586484992"
+}

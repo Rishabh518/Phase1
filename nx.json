@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "defaultBase": "main",
+  "tasksRunnerOptions": {
+    "default":{
+      "runner": "nx/tasks-runner/default",
+      "options": {
+        "cacheableOperations": ["build","lint","test"]
+
+      }
+    }
+  },
+  "projects":{
+    "frontend":"frontend",
+    "shared" :"packages/shared"
+}
+}

@@ -1,0 +1,48 @@
+{
+  "version": "48.0.0",
+  "files": {
+    "fe6739d4b535a719c479c87b5c7d24f1c5924db4154b6f103af0ce4892657859": {
+      "displayName": "postbuckettriger/Code",
+      "source": {
+        "path": "asset.fe6739d4b535a719c479c87b5c7d24f1c5924db4154b6f103af0ce4892657859",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "current_account-current_region-4cd2ebf0": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "fe6739d4b535a719c479c87b5c7d24f1c5924db4154b6f103af0ce4892657859.zip",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    },
+    "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6": {
+      "displayName": "testingbucket/Custom::S3AutoDeleteObjectsCustomResourceProvider Code",
+      "source": {
+        "path": "asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "current_account-current_region-e31788a2": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6.zip",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    },
+    "6f32599b216d58df5da1b8f019952d20da53e540457f912776693365370d6aa7": {
+      "displayName": "testingbucket Template",
+      "source": {
+        "path": "testingbucket.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-current_region-a6c3960b": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
+          "objectKey": "6f32599b216d58df5da1b8f019952d20da53e540457f912776693365370d6aa7.json",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

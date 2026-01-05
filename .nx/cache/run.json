@@ -1,0 +1,21 @@
+{
+  "run": {
+    "command": "nx dev frontend",
+    "startTime": "2026-01-05T03:12:21.503Z",
+    "endTime": "2026-01-05T03:14:11.673Z",
+    "inner": false
+  },
+  "tasks": [
+    {
+      "taskId": "frontend:dev",
+      "target": "dev",
+      "projectName": "frontend",
+      "hash": "214353601166150918",
+      "startTime": "2026-01-05T03:12:21.555Z",
+      "endTime": "2026-01-05T03:14:11.661Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 0
+    }
+  ]
+}
