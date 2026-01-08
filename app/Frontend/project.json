@@ -1,0 +1,27 @@
+{
+  "name": "Frontend",
+  "projectType": "application",
+  "sourceRoot": "app/Frontend/src",
+  "targets": {
+    "serve": {
+      "executor": "@nx/vite:dev-server",
+      "options": {
+        "buildTarget": "Frontend:build"
+      }
+    },
+    "build": {
+      "executor": "@nx/vite:build",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "/app/Frontend/dist"
+      }
+    },
+    "preview": {
+      "executor": "@nx/vite:preview",
+      "options": {
+        "buildTarget": "Frontend:build"
+      }
+    }
+  },
+  "tags": ["scope:frontend"]
+}

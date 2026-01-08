@@ -1,20 +1,20 @@
 {
   "run": {
-    "command": "nx dev frontend",
-    "startTime": "2026-01-05T03:12:21.503Z",
-    "endTime": "2026-01-05T03:14:11.673Z",
+    "command": "nx build Frontend",
+    "startTime": "2026-01-08T16:18:00.860Z",
+    "endTime": "2026-01-08T16:18:00.890Z",
     "inner": false
   },
   "tasks": [
     {
-      "taskId": "frontend:dev",
-      "target": "dev",
-      "projectName": "frontend",
-      "hash": "214353601166150918",
-      "startTime": "2026-01-05T03:12:21.555Z",
-      "endTime": "2026-01-05T03:14:11.661Z",
+      "taskId": "Frontend:build",
+      "target": "build",
+      "projectName": "Frontend",
+      "hash": "5012204294387836786",
+      "startTime": "2026-01-08T16:18:00.888Z",
+      "endTime": "2026-01-08T16:18:00.889Z",
       "params": "",
-      "cacheStatus": "cache-miss",
+      "cacheStatus": "local-cache-hit",
       "status": 0
     }
   ]

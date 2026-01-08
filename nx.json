@@ -9,9 +9,5 @@
 
       }
     }
-  },
-  "projects":{
-    "frontend":"frontend",
-    "shared" :"packages/shared"
-}
+  }
 }

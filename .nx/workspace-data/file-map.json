@@ -15,15 +15,15 @@
       },
       {
         "file": "nx.json",
-        "hash": "608101634155842457"
+        "hash": "7869733736326883853"
       },
       {
         "file": "package.json",
-        "hash": "13958085440133137904"
+        "hash": "15984817710429441493"
       },
       {
         "file": "pnpm-lock.yaml",
-        "hash": "6220170906125029920"
+        "hash": "5871727700504864834"
       },
       {
         "file": "pnpm-workspace.yaml",
@@ -39,7 +39,7 @@
       }
     ],
     "projectFileMap": {
-      "frontend": [
+      "Frontend": [
         {
           "file": "app/Frontend/.gitignore",
           "hash": "1143303323780566658"
@@ -58,7 +58,7 @@
         },
         {
           "file": "app/Frontend/package.json",
-          "hash": "5625942256688108762",
+          "hash": "9109179877519254990",
           "deps": [
             "npm:@eslint/js",
             "npm:@types/node",
@@ -80,6 +80,10 @@
             "npm:react-router-dom",
             "npm:tailwindcss"
           ]
+        },
+        {
+          "file": "app/Frontend/project.json",
+          "hash": "14220750887833918118"
         },
         {
           "file": "app/Frontend/src/App.css",
@@ -505,5 +509,5 @@
       ]
     }
   },
-  "externalNodesHash": "14945571739586484992"
+  "externalNodesHash": "14512777541500453353"
 }
